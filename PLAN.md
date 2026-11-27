@@ -113,6 +113,7 @@ Behaviour rules encoded in the system prompt: resolve context like "their" from 
 - [x] Phase 3: register/login/logout/me + JWT httpOnly cookie + auth/RBAC middleware; verified with live requests (login, me, 401, conflict, validation, logout).
 - [x] Phase 4: leads repository/service/controller/routes, filters + pagination, RBAC scoping, activity logging; verified live (scoping, filters, create/update/bulk/delete, activities, error shapes).
 - [x] Phase 5: login, protected layout + middleware, leads table/filters/pagination, add/edit modal, inline status, delete confirmation, detail/audit page; verified in browser as ADMIN and AGENT.
+- [x] Phase 6: Groq `LLMProvider`, tool registry + read tools (`search_leads`, `get_lead`, `get_lead_stats`), persisted history, agent loop (max 8), `/chat` + conversation endpoints; verified live with real Groq key (stats, context follow-up, zero results, RBAC error).
 - [ ] Phase 3+: wait for user go-ahead before starting.
 
 ## Local setup

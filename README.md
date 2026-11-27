@@ -55,6 +55,7 @@ Seed login credentials are printed by the seed script and documented in `apps/ap
 | --- | --- |
 | Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` |
 | Leads | `GET /api/leads` (search, status, propertyType, location, budgetMin/Max, page, limit), `POST /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id`, `PATCH /api/leads/bulk-status`, `DELETE /api/leads/:id` (admin), `GET /api/leads/:id/activities` |
+| Chat | `POST /api/chat` (`conversationId?`, `message`), `GET /api/conversations`, `GET /api/conversations/:id` |
 | Health | `GET /health` |
 
 Registration always creates an `AGENT` account — a client-supplied `role` is ignored. Login sets a JWT in an httpOnly cookie; every leads endpoint requires it. `AGENT`s only see and change leads assigned to them; `ADMIN`s can access all leads and delete them.
@@ -69,4 +70,4 @@ Registration always creates an `AGENT` account — a client-supplied `role` is i
 
 ## Status
 
-Phases 1–5 (scaffold, database, auth + RBAC, leads module, dashboard UI) are implemented. Later phases are built one at a time after review.
+Phases 1–6 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core) are implemented. The assistant currently has read-only tools; write tools and the chat UI arrive in Phases 7–8.

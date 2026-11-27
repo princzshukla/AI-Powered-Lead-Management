@@ -16,9 +16,11 @@ Technologies and packages used in this project, and why each one is here.
 | ORM | Prisma + Prisma Client | 6.19 | Schema, migrations, typed queries, seeding |
 | Validation | zod | 3.25 | Env vars, request bodies, agent tool arguments |
 | Authentication | bcryptjs + jsonwebtoken (JWT in httpOnly cookie) | 3.0 / 9.0 | Password hashing and stateless sessions |
-| LLM | Groq (free API key) | `llama-3.3-70b-versatile` | Agent tool/function calling, behind a swappable interface |
+| LLM | Groq (free API key) | `openai/gpt-oss-120b` | Agent tool/function calling, behind a swappable interface |
 | Linting | ESLint 9 + typescript-eslint | 9 / 8 | Static analysis for both apps |
 | Runtime | Node.js | 24 (requires >= 20.9) | Runs API and Next.js |
+| Groq SDK | `openai` | 6.9 | OpenAI-compatible client pointed at Groq's tool-calling API |
+| Tool schemas | `zod-to-json-schema` | 3.24 | Converts zod tool arguments into JSON Schema for the LLM |
 | Frontend auth | Next.js middleware | 15.5 | Redirects unauthenticated visitors to `/login` |
 | Testing (planned) | Vitest | — | Leads service and agent tool tests with mocked LLM (phase 9) |
 

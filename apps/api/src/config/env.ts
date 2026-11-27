@@ -9,7 +9,7 @@ const envSchema = z.object({
   WEB_ORIGIN: z.string().url().default("http://localhost:3000"),
   // Optional until the agent phase; validated again when the provider is created.
   GROQ_API_KEY: z.string().optional().default(""),
-  GROQ_MODEL: z.string().default("llama-3.3-70b-versatile"),
+  GROQ_MODEL: z.string().default("openai/gpt-oss-120b"),
   COOKIE_SECURE: z
     .enum(["true", "false"])
     .default("false")
