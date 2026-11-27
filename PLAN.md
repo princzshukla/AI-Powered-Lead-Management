@@ -109,7 +109,8 @@ Behaviour rules encoded in the system prompt: resolve context like "their" from 
 ### Phase completion checklist
 
 - [x] Phase 1: `npm install`, `npm run typecheck`, `npm run lint`, `npm run build` pass; API `/health` and 404 error shape verified.
-- [x] Phase 2: `npm run db:validate` / `prisma generate` pass; initial migration written. `npm run db:seed` is ready but needs the real Neon `DATABASE_URL` to run.
+- [x] Phase 2: `npm run db:validate` / `prisma generate`, `migrate deploy` and `db:seed` all succeeded against Neon.
+- [x] Phase 3: register/login/logout/me + JWT httpOnly cookie + auth/RBAC middleware; verified with live requests (login, me, 401, conflict, validation, logout).
 - [ ] Phase 3+: wait for user go-ahead before starting.
 
 ## Local setup

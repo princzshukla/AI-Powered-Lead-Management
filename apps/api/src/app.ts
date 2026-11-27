@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
+import authRoutes from "./modules/auth/routes";
 import { logger } from "./utils/logger";
 
 export function createApp(): express.Express {
@@ -27,6 +28,8 @@ export function createApp(): express.Express {
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", service: "lead-agent-api" });
   });
+
+  app.use("/api/auth", authRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
