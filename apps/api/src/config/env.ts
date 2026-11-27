@@ -14,6 +14,8 @@ const envSchema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((value) => value === "true"),
+  // "none" is required when the frontend and API live on different sites.
+  COOKIE_SAMESITE: z.enum(["lax", "none", "strict"]).default("lax"),
 });
 
 const parsed = envSchema.safeParse(process.env);

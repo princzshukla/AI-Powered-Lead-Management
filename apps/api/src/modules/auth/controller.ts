@@ -8,7 +8,7 @@ import { login, register, TOKEN_MAX_AGE_MS } from "./service";
 
 const cookieOptions = {
   httpOnly: true,
-  sameSite: "lax" as const,
+  sameSite: env.COOKIE_SAMESITE,
   secure: env.COOKIE_SECURE,
   path: "/",
   maxAge: TOKEN_MAX_AGE_MS,
@@ -30,7 +30,7 @@ export const loginHandler = asyncHandler(async (req, res) => {
 export const logoutHandler = (_req: Request, res: Response): void => {
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: env.COOKIE_SAMESITE,
     secure: env.COOKIE_SECURE,
     path: "/",
   });
