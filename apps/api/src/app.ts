@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
+import { apiLimiter, authLimiter } from "./middleware/rateLimit";
 import authRoutes from "./modules/auth/routes";
 import chatRoutes from "./modules/chat/routes";
 import leadsRoutes from "./modules/leads/routes";
@@ -22,6 +23,9 @@ export function createApp(): express.Express {
     cors({
       origin: env.WEB_ORIGIN,
       credentials: true,
+      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type"],
+      maxAge: 600,
     }),
   );
   app.use(express.json({ limit: "1mb" }));
@@ -31,7 +35,8 @@ export function createApp(): express.Express {
     res.json({ status: "ok", service: "lead-agent-api" });
   });
 
-  app.use("/api/auth", authRoutes);
+  app.use("/api", apiLimiter);
+  app.use("/api/auth", authLimiter, authRoutes);
   app.use("/api/leads", leadsRoutes);
   app.use("/api", chatRoutes);
 

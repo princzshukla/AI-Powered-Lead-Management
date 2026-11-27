@@ -45,6 +45,7 @@ Seed login credentials are printed by the seed script and documented in `apps/ap
 | `npm run build` | Build both apps |
 | `npm run typecheck` | TypeScript check for both apps |
 | `npm run lint` | ESLint across the repo |
+| `npm test` | Run the API unit tests (Vitest) |
 | `npm run db:generate` | Generate Prisma client |
 | `npm run db:migrate` | Apply migrations (dev) |
 | `npm run db:seed` | Seed demo data |
@@ -70,6 +71,22 @@ Registration always creates an `AGENT` account — a client-supplied `role` is i
 
 `src/middleware.ts` redirects unauthenticated users to `/login`.
 
+## Security and hardening
+
+- Helmet security headers and restrictive CORS (configured origin, credentials allowed)
+- Rate limits on `/api` (200/min), `/api/auth` (20/15 min) and `/api/chat` (12/min), returning `{ error: { code: "RATE_LIMITED", ... } }`
+- Passwords hashed with bcrypt; JWT stored in an httpOnly cookie
+- Agent identity and permissions always derived from the JWT, never from model output
+- Secrets live only in gitignored `.env` files and are validated at startup
+
+## Tests
+
+`npm test` runs 22 Vitest unit tests covering:
+
+- Leads service: RBAC scoping, filters/pagination, BigInt serialization, activity logging, delete permissions
+- Agent tools: zod validation, structured errors, confirmation gates, `actor: agent` writes, Groq-compatible JSON Schema
+- Agent loop: history/tool-result replay, 8-iteration cap, friendly LLM failure handling
+
 ## Status
 
-Phases 1–8 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core, agent write tools, chat UI + integration) are implemented. Phase 9 (hardening and tests) remains.
+All 9 phases are implemented. The app is feature-complete; future work could add more tools, richer UI polish, and integration tests.

@@ -12,6 +12,7 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
+    "test": "npm run test -w @lead-agent/api",
     "db:generate": "npm run db:generate -w @lead-agent/api",
     "db:migrate": "npm run db:migrate -w @lead-agent/api",
     "db:seed": "npm run db:seed -w @lead-agent/api",

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { authenticate } from "../../middleware/auth";
+import { chatLimiter } from "../../middleware/rateLimit";
 import {
   chatHandler,
   getConversationHandler,
@@ -9,7 +10,7 @@ import {
 const router = Router();
 router.use(authenticate);
 
-router.post("/chat", chatHandler);
+router.post("/chat", chatLimiter, chatHandler);
 router.get("/conversations", listConversationsHandler);
 router.get("/conversations/:id", getConversationHandler);
 

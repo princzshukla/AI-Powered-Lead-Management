@@ -22,7 +22,7 @@ Technologies and packages used in this project, and why each one is here.
 | Groq SDK | `openai` | 6.9 | OpenAI-compatible client pointed at Groq's tool-calling API |
 | Tool schemas | `zod-to-json-schema` | 3.24 | Converts zod tool arguments into JSON Schema for the LLM |
 | Frontend auth | Next.js middleware | 15.5 | Redirects unauthenticated visitors to `/login` |
-| Testing (planned) | Vitest | — | Leads service and agent tool tests with mocked LLM (phase 9) |
+| Testing | Vitest | 3.2 | Leads service and agent tool/loop tests with mocked LLM |
 
 ## Backend packages (`apps/api`)
 
