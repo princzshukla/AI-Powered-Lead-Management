@@ -19,6 +19,7 @@ Technologies and packages used in this project, and why each one is here.
 | LLM | Groq (free API key) | `llama-3.3-70b-versatile` | Agent tool/function calling, behind a swappable interface |
 | Linting | ESLint 9 + typescript-eslint | 9 / 8 | Static analysis for both apps |
 | Runtime | Node.js | 24 (requires >= 20.9) | Runs API and Next.js |
+| Frontend auth | Next.js middleware | 15.5 | Redirects unauthenticated visitors to `/login` |
 | Testing (planned) | Vitest | — | Leads service and agent tool tests with mocked LLM (phase 9) |
 
 ## Backend packages (`apps/api`)

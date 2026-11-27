@@ -59,6 +59,14 @@ Seed login credentials are printed by the seed script and documented in `apps/ap
 
 Registration always creates an `AGENT` account — a client-supplied `role` is ignored. Login sets a JWT in an httpOnly cookie; every leads endpoint requires it. `AGENT`s only see and change leads assigned to them; `ADMIN`s can access all leads and delete them.
 
+## Frontend
+
+- `/login` — sign in (demo credentials shown on the page)
+- `/leads` — searchable/filterable table, pagination, inline status dropdown, add/edit modal, admin-only delete confirmation
+- `/leads/:id` — lead details and activity/audit trail
+- `/assistant` — placeholder until Phase 8
+- `src/middleware.ts` redirects unauthenticated users to `/login`
+
 ## Status
 
-Phases 1–4 (scaffold, database, auth + RBAC, leads module) are implemented. Later phases are built one at a time after review.
+Phases 1–5 (scaffold, database, auth + RBAC, leads module, dashboard UI) are implemented. Later phases are built one at a time after review.

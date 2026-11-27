@@ -112,6 +112,7 @@ Behaviour rules encoded in the system prompt: resolve context like "their" from 
 - [x] Phase 2: `npm run db:validate` / `prisma generate`, `migrate deploy` and `db:seed` all succeeded against Neon.
 - [x] Phase 3: register/login/logout/me + JWT httpOnly cookie + auth/RBAC middleware; verified with live requests (login, me, 401, conflict, validation, logout).
 - [x] Phase 4: leads repository/service/controller/routes, filters + pagination, RBAC scoping, activity logging; verified live (scoping, filters, create/update/bulk/delete, activities, error shapes).
+- [x] Phase 5: login, protected layout + middleware, leads table/filters/pagination, add/edit modal, inline status, delete confirmation, detail/audit page; verified in browser as ADMIN and AGENT.
 - [ ] Phase 3+: wait for user go-ahead before starting.
 
 ## Local setup
