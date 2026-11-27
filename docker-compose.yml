@@ -1,0 +1,21 @@
+# Optional local Postgres. Primary development target is Neon (see apps/api/.env.example).
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leadagent
+      POSTGRES_PASSWORD: leadagent
+      POSTGRES_DB: leadagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadagent -d leadagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

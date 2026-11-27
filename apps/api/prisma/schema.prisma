@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  AGENT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  FOLLOW_UP
+  SITE_VISIT
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum ActivityType {
+  STATUS_CHANGE
+  NOTE
+  EDIT
+}
+
+enum MessageRole {
+  user
+  assistant
+  tool
+}
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         Role           @default(AGENT)
+  createdAt    DateTime       @default(now())
+
+  assignedLeads  Lead[]         @relation("LeadAssignee")
+  createdLeads   Lead[]         @relation("LeadCreator")
+  activities     LeadActivity[]
+  conversations  Conversation[]
+
+  @@map("users")
+}
+
+model Lead {
+  id           String     @id @default(cuid())
+  name         String
+  email        String
+  phone        String
+  source       String
+  propertyType String
+  budget       BigInt
+  location     String
+  status       LeadStatus @default(NEW)
+  notes        String?
+  assignedToId String?
+  createdById  String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  assignedTo User?          @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy  User           @relation("LeadCreator", fields: [createdById], references: [id])
+  activities LeadActivity[]
+
+  @@index([status])
+  @@index([budget])
+  @@index([propertyType])
+  @@index([assignedToId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, name: "leads_name_trgm_idx")
+  @@map("leads")
+}
+
+model LeadActivity {
+  id        String       @id @default(cuid())
+  leadId    String
+  userId    String
+  type      ActivityType
+  metadata  Json?
+  createdAt DateTime     @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([leadId])
+  @@index([createdAt])
+  @@map("lead_activities")
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String    @default("New conversation")
+  createdAt DateTime  @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@index([userId, createdAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           MessageRole
+  content        String
+  toolCalls      Json?
+  toolCallId     String?
+  createdAt      DateTime     @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
