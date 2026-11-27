@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { LeadFilters } from "@/components/leads/LeadFilters";
 import { LeadForm } from "@/components/leads/LeadForm";
@@ -26,6 +26,20 @@ export default function LeadsPage() {
     setFilters((current) => ({ ...current, ...patch }));
   }, []);
   const resetFilters = useCallback(() => setFilters({ page: 1, limit: PAGE_SIZE }), []);
+
+  useEffect(() => {
+    // The assistant dispatches this after a successful write tool call.
+    const handler = () => void reload();
+    window.addEventListener("leads:changed", handler);
+    const channel = new BroadcastChannel("lead-agent");
+    channel.onmessage = (event: MessageEvent<{ type?: string }>) => {
+      if (event.data?.type === "leads:changed") handler();
+    };
+    return () => {
+      window.removeEventListener("leads:changed", handler);
+      channel.close();
+    };
+  }, [reload]);
 
   function openCreate(): void {
     setEditing(null);

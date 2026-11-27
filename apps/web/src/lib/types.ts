@@ -63,3 +63,36 @@ export interface LeadInput {
   notes?: string;
   assignedToId?: string;
 }
+
+export interface ToolCall {
+  id: string;
+  name: string;
+  arguments: string;
+}
+
+export interface ChatResponse {
+  conversationId: string;
+  reply: string;
+  mutations: string[];
+}
+
+export interface ConversationSummary {
+  id: string;
+  title: string;
+  createdAt: string;
+  messageCount: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant" | "tool";
+  content: string;
+  toolCalls: ToolCall[] | null;
+  toolCallId: string | null;
+  createdAt: string;
+}
+
+export interface ConversationDetail {
+  conversation: { id: string; title: string; createdAt: string };
+  messages: ChatMessage[];
+}

@@ -18,7 +18,17 @@ export interface AgentInput {
 export interface AgentResult {
   conversationId: string;
   reply: string;
+  /** Write tools that succeeded, so the UI can refresh the leads list. */
+  mutations: string[];
 }
+
+const WRITE_TOOLS = new Set([
+  "create_lead",
+  "update_lead",
+  "update_lead_status",
+  "add_note",
+  "delete_lead",
+]);
 
 const UNAVAILABLE_REPLY =
   "Sorry, the assistant is temporarily unavailable. Please try again in a moment.";
@@ -38,6 +48,7 @@ export async function runAgent(input: AgentInput): Promise<AgentResult> {
   if (!conversation) throw AppError.notFound("Conversation not found");
 
   await appendUserMessage(conversation.id, input.message);
+  const mutations: string[] = [];
 
   let provider: LLMProvider;
   try {
@@ -47,7 +58,7 @@ export async function runAgent(input: AgentInput): Promise<AgentResult> {
       message: error instanceof Error ? error.message : String(error),
     });
     await appendAssistantMessage(conversation.id, UNAVAILABLE_REPLY);
-    return { conversationId: conversation.id, reply: UNAVAILABLE_REPLY };
+    return { conversationId: conversation.id, reply: UNAVAILABLE_REPLY, mutations };
   }
 
   const messages: LLMMessage[] = [
@@ -62,13 +73,13 @@ export async function runAgent(input: AgentInput): Promise<AgentResult> {
       response = await provider.chat(messages, tools);
     } catch {
       await appendAssistantMessage(conversation.id, UNAVAILABLE_REPLY);
-      return { conversationId: conversation.id, reply: UNAVAILABLE_REPLY };
+      return { conversationId: conversation.id, reply: UNAVAILABLE_REPLY, mutations };
     }
 
     if (response.toolCalls.length === 0) {
       const reply = response.content?.trim() || "I couldn't produce a response. Please try again.";
       await appendAssistantMessage(conversation.id, reply);
-      return { conversationId: conversation.id, reply };
+      return { conversationId: conversation.id, reply, mutations };
     }
 
     await appendAssistantMessage(conversation.id, response.content, response.toolCalls);
@@ -80,6 +91,7 @@ export async function runAgent(input: AgentInput): Promise<AgentResult> {
 
     for (const call of response.toolCalls) {
       const result = await executeToolCall(call, { user: input.user });
+      if (WRITE_TOOLS.has(call.name) && result.result.ok) mutations.push(call.name);
       const content = JSON.stringify(result);
       await appendToolMessage(conversation.id, call.id, content);
       messages.push({ role: "tool", tool_call_id: call.id, content });
@@ -87,5 +99,5 @@ export async function runAgent(input: AgentInput): Promise<AgentResult> {
   }
 
   await appendAssistantMessage(conversation.id, LIMIT_REPLY);
-  return { conversationId: conversation.id, reply: LIMIT_REPLY };
+  return { conversationId: conversation.id, reply: LIMIT_REPLY, mutations };
 }

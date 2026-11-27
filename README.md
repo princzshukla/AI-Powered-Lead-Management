@@ -65,9 +65,11 @@ Registration always creates an `AGENT` account — a client-supplied `role` is i
 - `/login` — sign in (demo credentials shown on the page)
 - `/leads` — searchable/filterable table, pagination, inline status dropdown, add/edit modal, admin-only delete confirmation
 - `/leads/:id` — lead details and activity/audit trail
-- `/assistant` — placeholder until Phase 8
-- `src/middleware.ts` redirects unauthenticated users to `/login`
+- `/assistant` — chat with conversation sidebar, typing indicator, and collapsible tool-call/result cards
+- After an agent write, open leads tabs refresh automatically (BroadcastChannel)
+
+`src/middleware.ts` redirects unauthenticated users to `/login`.
 
 ## Status
 
-Phases 1–7 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core, agent write tools) are implemented. The assistant can search and update leads; the chat UI arrives in Phase 8.
+Phases 1–8 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core, agent write tools, chat UI + integration) are implemented. Phase 9 (hardening and tests) remains.

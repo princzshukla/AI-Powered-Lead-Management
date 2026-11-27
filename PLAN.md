@@ -115,6 +115,7 @@ Behaviour rules encoded in the system prompt: resolve context like "their" from 
 - [x] Phase 5: login, protected layout + middleware, leads table/filters/pagination, add/edit modal, inline status, delete confirmation, detail/audit page; verified in browser as ADMIN and AGENT.
 - [x] Phase 6: Groq `LLMProvider`, tool registry + read tools (`search_leads`, `get_lead`, `get_lead_stats`), persisted history, agent loop (max 8), `/chat` + conversation endpoints; verified live with real Groq key (stats, context follow-up, zero results, RBAC error).
 - [x] Phase 7: write tools (`create_lead`, `update_lead`, `update_lead_status`, `add_note`, `delete_lead`), bulk/delete confirmation enforcement, clarification rules, `actor: agent` audit metadata; verified live with real Groq key.
+- [x] Phase 8: chat UI (conversation sidebar, typing indicator, collapsible tool-call/result cards) + cross-tab leads refresh via BroadcastChannel; verified in browser with real Groq calls.
 - [ ] Phase 3+: wait for user go-ahead before starting.
 
 ## Local setup
