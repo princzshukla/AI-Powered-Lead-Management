@@ -181,6 +181,30 @@ export const leadService = {
     return toLeadDTO(await leadRepository.updateWithActivities(id, data, activities));
   },
 
+  async addNote(
+    user: AuthUser,
+    id: string,
+    note: string,
+    ctx?: WriteContext,
+  ): Promise<LeadDTO> {
+    const existing = await requireLead(user, id);
+    const trimmed = note.trim();
+    const notes = existing.notes ? `${existing.notes}\n${trimmed}` : trimmed;
+
+    const lead = await leadRepository.updateWithActivities(
+      id,
+      { notes },
+      [
+        {
+          userId: user.id,
+          type: ActivityType.NOTE,
+          metadata: { note: trimmed, actor: actorOf(ctx) },
+        },
+      ],
+    );
+    return toLeadDTO(lead);
+  },
+
   async updateLeadStatus(
     user: AuthUser,
     input: BulkStatusInput,

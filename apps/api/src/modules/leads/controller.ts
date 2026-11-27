@@ -5,6 +5,7 @@ import {
   createLeadSchema,
   idParamSchema,
   listLeadsQuerySchema,
+  noteSchema,
   updateLeadSchema,
 } from "./schema";
 import { leadService } from "./service";
@@ -28,6 +29,12 @@ export const updateHandler = asyncHandler(async (req, res) => {
   const { id } = idParamSchema.parse(req.params);
   const input = updateLeadSchema.parse(req.body);
   res.json(await leadService.updateLead(currentUser(req), id, input));
+});
+
+export const addNoteHandler = asyncHandler(async (req, res) => {
+  const { id } = idParamSchema.parse(req.params);
+  const { note } = noteSchema.parse(req.body);
+  res.json(await leadService.addNote(currentUser(req), id, note));
 });
 
 export const bulkStatusHandler = asyncHandler(async (req, res) => {

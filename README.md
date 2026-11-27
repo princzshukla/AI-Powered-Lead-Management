@@ -54,7 +54,7 @@ Seed login credentials are printed by the seed script and documented in `apps/ap
 | Area | Endpoints |
 | --- | --- |
 | Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` |
-| Leads | `GET /api/leads` (search, status, propertyType, location, budgetMin/Max, page, limit), `POST /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id`, `PATCH /api/leads/bulk-status`, `DELETE /api/leads/:id` (admin), `GET /api/leads/:id/activities` |
+| Leads | `GET /api/leads` (search, status, propertyType, location, budgetMin/Max, page, limit), `POST /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id`, `POST /api/leads/:id/notes`, `PATCH /api/leads/bulk-status`, `DELETE /api/leads/:id` (admin), `GET /api/leads/:id/activities` |
 | Chat | `POST /api/chat` (`conversationId?`, `message`), `GET /api/conversations`, `GET /api/conversations/:id` |
 | Health | `GET /health` |
 
@@ -70,4 +70,4 @@ Registration always creates an `AGENT` account — a client-supplied `role` is i
 
 ## Status
 
-Phases 1–6 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core) are implemented. The assistant currently has read-only tools; write tools and the chat UI arrive in Phases 7–8.
+Phases 1–7 (scaffold, database, auth + RBAC, leads module, dashboard UI, agent core, agent write tools) are implemented. The assistant can search and update leads; the chat UI arrives in Phase 8.

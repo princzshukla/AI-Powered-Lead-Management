@@ -1,16 +1,30 @@
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
 import type { LLMToolCall, LLMToolDefinition } from "../llm/provider";
+import { addNoteTool } from "./add_note";
+import { createLeadTool } from "./create_lead";
+import { deleteLeadTool } from "./delete_lead";
 import { getLeadTool } from "./get_lead";
 import { getLeadStatsTool } from "./get_lead_stats";
 import { searchLeadsTool } from "./search_leads";
+import { updateLeadStatusTool } from "./update_lead_status";
+import { updateLeadTool } from "./update_lead";
 import type { AgentTool, ToolContext, ToolResult } from "./types";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ZodError } from "zod";
 
 const tools = new Map<string, AgentTool>();
 
-for (const tool of [searchLeadsTool, getLeadTool, getLeadStatsTool]) {
+for (const tool of [
+  searchLeadsTool,
+  getLeadTool,
+  getLeadStatsTool,
+  createLeadTool,
+  updateLeadTool,
+  updateLeadStatusTool,
+  addNoteTool,
+  deleteLeadTool,
+]) {
   tools.set(tool.name, tool);
 }
 

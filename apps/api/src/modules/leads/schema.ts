@@ -39,6 +39,10 @@ export const bulkStatusSchema = z.object({
   status: z.nativeEnum(LeadStatus),
 });
 
+export const noteSchema = z.object({
+  note: z.string().trim().min(1, "Note cannot be empty").max(2000),
+});
+
 export const idParamSchema = z.object({ id: z.string().min(1) });
 
 export type CreateLeadInput = z.infer<typeof createLeadSchema>;
