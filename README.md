@@ -87,6 +87,19 @@ Registration always creates an `AGENT` account — a client-supplied `role` is i
 - Agent tools: zod validation, structured errors, confirmation gates, `actor: agent` writes, Groq-compatible JSON Schema
 - Agent loop: history/tool-result replay, 8-iteration cap, friendly LLM failure handling
 
+## Deployed app
+
+- **Frontend (Vercel):** https://ai-powered-lead-management.vercel.app
+- **Backend (Render):** https://lead-agent-api-kdlq.onrender.com
+
+Production configuration:
+
+- Vercel: root directory `apps/web`, framework Next.js, `NEXT_PUBLIC_API_URL=https://lead-agent-api-kdlq.onrender.com/api`
+- Render: root directory `apps/api`, build `npm install --include=dev && npm run build`, start `npm run start`, free plan
+- Render env: `DATABASE_URL`, `JWT_SECRET`, `GROQ_API_KEY`, `GROQ_MODEL`, `WEB_ORIGIN=https://ai-powered-lead-management.vercel.app`, `NODE_ENV=production`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`
+
+The Render free plan spins down after inactivity, so the first request after a pause can be slow.
+
 ## Status
 
 All 9 phases are implemented. The app is feature-complete; future work could add more tools, richer UI polish, and integration tests.
