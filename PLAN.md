@@ -111,6 +111,7 @@ Behaviour rules encoded in the system prompt: resolve context like "their" from 
 - [x] Phase 1: `npm install`, `npm run typecheck`, `npm run lint`, `npm run build` pass; API `/health` and 404 error shape verified.
 - [x] Phase 2: `npm run db:validate` / `prisma generate`, `migrate deploy` and `db:seed` all succeeded against Neon.
 - [x] Phase 3: register/login/logout/me + JWT httpOnly cookie + auth/RBAC middleware; verified with live requests (login, me, 401, conflict, validation, logout).
+- [x] Phase 4: leads repository/service/controller/routes, filters + pagination, RBAC scoping, activity logging; verified live (scoping, filters, create/update/bulk/delete, activities, error shapes).
 - [ ] Phase 3+: wait for user go-ahead before starting.
 
 ## Local setup

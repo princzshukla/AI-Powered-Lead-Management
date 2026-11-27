@@ -54,10 +54,11 @@ Seed login credentials are printed by the seed script and documented in `apps/ap
 | Area | Endpoints |
 | --- | --- |
 | Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` |
+| Leads | `GET /api/leads` (search, status, propertyType, location, budgetMin/Max, page, limit), `POST /api/leads`, `GET /api/leads/:id`, `PATCH /api/leads/:id`, `PATCH /api/leads/bulk-status`, `DELETE /api/leads/:id` (admin), `GET /api/leads/:id/activities` |
 | Health | `GET /health` |
 
-Registration always creates an `AGENT` account — a client-supplied `role` is ignored. Login sets a JWT in an httpOnly cookie; `GET /api/auth/me` requires it.
+Registration always creates an `AGENT` account — a client-supplied `role` is ignored. Login sets a JWT in an httpOnly cookie; every leads endpoint requires it. `AGENT`s only see and change leads assigned to them; `ADMIN`s can access all leads and delete them.
 
 ## Status
 
-Phases 1–3 (scaffold, database, auth + RBAC) are implemented. Later phases are built one at a time after review.
+Phases 1–4 (scaffold, database, auth + RBAC, leads module) are implemented. Later phases are built one at a time after review.
